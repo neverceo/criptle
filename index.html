@@ -248,73 +248,6 @@
       height: clamp(260px, 44vw, 460px);
     }
 
-    /* Координатная сетка-ореол за надписью */
-    .hero-grid {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(130%, 1100px);
-      height: 130%;
-      transform: translate(-50%, -50%);
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 44px 44px;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 18%, transparent 66%);
-      mask-image: radial-gradient(ellipse at center, #000 18%, transparent 66%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Вращающиеся технологичные кольца */
-    .hero-ring {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(72%, 560px);
-      aspect-ratio: 1 / 1;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.16);
-      pointer-events: none;
-      z-index: 0;
-      animation: spin 80s linear infinite;
-    }
-
-    .hero-ring--inner {
-      width: min(52%, 400px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      animation-duration: 60s;
-      animation-direction: reverse;
-    }
-
-    @keyframes spin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-
-    /* Холодное белое студийное свечение за надписью (чуть сдвигается за курсором) */
-    .hero-glow {
-      position: absolute;
-      left: 50%;
-      top: 52%;
-      width: min(120%, 980px);
-      height: 76%;
-      transform: translate(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px)));
-      background:
-        radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.2), rgba(214, 228, 255, 0.07) 46%, transparent 70%),
-        radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.08), transparent 55%);
-      filter: blur(34px);
-      pointer-events: none;
-      z-index: 0;
-      animation: glowPulse 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes glowPulse {
-      from { opacity: 0.75; }
-      to   { opacity: 1; }
-    }
-
     .hero-3d canvas {
       position: absolute;
       inset: 0;
@@ -1377,10 +1310,6 @@
       <div class="container">
         <div class="hero-3d" id="logo3d">
           <!-- Координатная сетка, кольца и белое студийное свечение за надписью -->
-          <div class="hero-grid" aria-hidden="true"></div>
-          <div class="hero-ring" aria-hidden="true"></div>
-          <div class="hero-ring hero-ring--inner" aria-hidden="true"></div>
-          <div class="hero-glow" aria-hidden="true"></div>
           <h1 class="sr-only">criptle</h1>
         </div>
 
